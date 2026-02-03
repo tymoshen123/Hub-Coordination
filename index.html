@@ -1,0 +1,101 @@
+
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <title>Координаційні Хаби України</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+    }
+
+    .button-group {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .hub-button {
+      padding: 12px 20px;
+      margin: 5px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 16px;
+      color: #000;
+      font-weight: bold;
+      text-shadow: 0 0 5px white, 0 0 3px white;
+      opacity: 0.9;
+      transition: transform 0.1s ease-in-out, opacity 0.2s;
+    }
+
+    .hub-button:hover {
+      transform: scale(1.05);
+      opacity: 1;
+    }
+
+    .national {
+      background-color: rgba(204, 204, 204, 0.85);
+    }
+
+    .centerwest {
+      background-color: rgba(151, 219, 242, 0.85);
+    }
+
+    .south {
+      background-color: rgba(153, 219, 185, 0.85);
+    }
+
+    .east {
+      background-color: rgba(252, 192, 102, 0.85);
+    }
+
+    .hub-image {
+      display: none;
+      max-width: 100%;
+      border: 2px solid #ccc;
+      border-radius: 10px;
+      margin: 0 auto;
+    }
+
+    .hub-image.active {
+      display: block;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="button-group">
+    <button class="hub-button national active" data-map="national">National Level</button>
+    <button class="hub-button centerwest" data-map="centerwest">Center & West Hub</button>
+    <button class="hub-button east" data-map="east">East Hub</button>
+    <button class="hub-button south" data-map="south">South Hub</button>
+  </div>
+
+  <!-- Карти -->
+  <img id="national" class="hub-image active" src="national.png" alt="National Level Map">
+  <img id="centerwest" class="hub-image" src="centerwest.png" alt="Center & West Hub Map">
+  <img id="east" class="hub-image" src="east.png" alt="East Hub Map">
+  <img id="south" class="hub-image" src="south.png" alt="South Hub Map">
+
+  <script>
+    const buttons = document.querySelectorAll('.hub-button');
+    const maps = document.querySelectorAll('.hub-image');
+
+    buttons.forEach(button => {
+      button.addEventListener('click', () => {
+        const selectedMap = button.getAttribute('data-map');
+
+        // Активна кнопка
+        buttons.forEach(btn => btn.classList.remove('active'));
+        button.classList.add('active');
+
+        // Показати відповідну карту
+        maps.forEach(map => map.classList.remove('active'));
+        document.getElementById(selectedMap).classList.add('active');
+      });
+    });
+  </script>
+
+</body>
+</html>
